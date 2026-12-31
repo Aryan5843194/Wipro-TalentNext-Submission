@@ -1,0 +1,9 @@
+<div class="page">
+  <h2>Student Details</h2>
+  @if (student) {
+    <app-student [student]="student"></app-student>
+  } @else {
+    <p>Student not found.</p>
+  }
+  <p><a routerLink="/students">Back to Students List</a></p>
+</div>

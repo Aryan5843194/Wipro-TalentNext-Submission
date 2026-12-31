@@ -1,0 +1,5 @@
+.dashboard-container { height: calc(100vh - 64px); }
+.sidenav { width: 200px; }
+.content { padding: 20px; }
+.filter-field { width: 100%; max-width: 400px; }
+.student-table { width: 100%; }

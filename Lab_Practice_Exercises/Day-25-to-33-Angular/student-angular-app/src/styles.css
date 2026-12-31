@@ -1,0 +1,18 @@
+/* Global styles - Day 25 / Day 33 (Material theme is added in angular.json) */
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Roboto, Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #222;
+}
+.page {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 8px;
+}
+button { cursor: pointer; }
+input, select { padding: 8px; margin: 4px 0 12px; width: 100%; box-sizing: border-box; }
+.error { color: #c62828; font-size: 13px; }

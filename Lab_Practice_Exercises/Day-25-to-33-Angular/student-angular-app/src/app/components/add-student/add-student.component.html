@@ -1,0 +1,39 @@
+<div class="page">
+  <h2>Add Student (Template-Driven Form)</h2>
+
+  <form #studentForm="ngForm" (ngSubmit)="onSubmit(studentForm)">
+    <label>Name:</label>
+    <input type="text" name="name" [(ngModel)]="student.name" required #name="ngModel" />
+    @if (name.invalid && name.touched) {
+      <p class="error">Name is required.</p>
+    }
+
+    <label>Email:</label>
+    <input type="email" name="email" [(ngModel)]="student.email" required email #email="ngModel" />
+    @if (email.invalid && email.touched) {
+      <p class="error">Enter a valid email.</p>
+    }
+
+    <label>Department:</label>
+    <select name="department" [(ngModel)]="student.department" required>
+      @for (dept of departments; track dept) {
+        <option [value]="dept">{{ dept }}</option>
+      }
+    </select>
+
+    <label>Marks:</label>
+    <input type="number" name="marks" [(ngModel)]="student.marks" required min="0" max="100" #marks="ngModel" />
+    @if (marks.invalid && marks.touched) {
+      <p class="error">Marks should be between 0 and 100.</p>
+    }
+
+    <label>Fee:</label>
+    <input type="number" name="fee" [(ngModel)]="student.fee" required min="0" />
+
+    <button type="submit" [disabled]="studentForm.invalid">Add Student</button>
+  </form>
+
+  @if (submitted) {
+    <p>Student added successfully.</p>
+  }
+</div>

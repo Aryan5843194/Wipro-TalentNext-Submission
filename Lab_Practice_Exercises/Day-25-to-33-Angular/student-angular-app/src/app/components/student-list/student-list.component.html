@@ -1,0 +1,31 @@
+<div class="page">
+  <h2>Students List</h2>
+
+  <label>Filter by Department:</label>
+  <select [(ngModel)]="selectedDepartment">
+    @for (dept of departments; track dept) {
+      <option [value]="dept">{{ dept }}</option>
+    }
+  </select>
+
+  <!-- New syntax: @if / @for (Angular 17+).
+       Old syntax for the same work:
+       <p *ngIf="isLoading">Loading...</p>
+       <app-student-card *ngFor="let student of students" [student]="student"></app-student-card>
+  -->
+  @if (isLoading) {
+    <p>Loading students...</p>
+  } @else if (students.length === 0) {
+    <p>No students found.</p>
+  } @else {
+    @for (student of students | departmentFilter: selectedDepartment; track student.id) {
+      <app-student-card
+        [student]="student"
+        (selectStudent)="onSelectStudent($event)"
+        (deleteStudent)="onDeleteStudent($event)">
+      </app-student-card>
+    } @empty {
+      <p>No students in this department.</p>
+    }
+  }
+</div>

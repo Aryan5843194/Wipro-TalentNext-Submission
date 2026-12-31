@@ -1,0 +1,30 @@
+<div class="student-box">
+  <!-- Pipes: uppercase, date, currency, decimal (number) -->
+  <h3>{{ student.name | uppercase }}</h3>
+  <p>Department: {{ student.department }}</p>
+  <p>Email: {{ student.email }}</p>
+  <p>Marks: {{ student.marks | number: '1.1-1' }}</p>
+  <p>Fee: {{ student.fee | currency: 'INR' }}</p>
+  <p>Joined: {{ student.joinedDate | date: 'dd-MM-yyyy' }}</p>
+
+  <!-- ngClass and ngStyle -->
+  <p [ngClass]="{ pass: student.marks >= 40, fail: student.marks < 40 }"
+     [ngStyle]="{ 'font-weight': 'bold' }">
+    Result:
+    @if (student.marks >= 40) {
+      <span>Pass</span>
+    } @else {
+      <span>Fail</span>
+    }
+  </p>
+
+  <!-- @switch directive -->
+  <p>Grade:
+    @switch (grade) {
+      @case ('A') { <span>Excellent</span> }
+      @case ('B') { <span>Very Good</span> }
+      @case ('C') { <span>Good</span> }
+      @default { <span>Need Improvement</span> }
+    }
+  </p>
+</div>

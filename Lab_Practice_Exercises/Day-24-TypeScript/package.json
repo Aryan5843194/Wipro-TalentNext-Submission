@@ -1,0 +1,21 @@
+{
+  "name": "day-24-typescript",
+  "version": "1.0.0",
+  "description": "Wipro TalentNext Day 24 TypeScript practice by Aryan Singh (2300030048)",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "start": "tsc && node dist/01-variables-types.js",
+    "run:01": "ts-node 01-variables-types.ts",
+    "run:02": "ts-node 02-arrays-functions-loops.ts",
+    "run:03": "ts-node 03-student-class.ts",
+    "run:04": "ts-node 04-inheritance.ts",
+    "run:05": "ts-node 05-interfaces.ts",
+    "run:06": "ts-node 06-student-array.ts"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.4"
+  }
+}

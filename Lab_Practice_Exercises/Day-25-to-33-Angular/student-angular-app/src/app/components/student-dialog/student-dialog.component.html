@@ -1,0 +1,11 @@
+<h2 mat-dialog-title>{{ student.name | uppercase }}</h2>
+<mat-dialog-content>
+  <p>Department: {{ student.department }}</p>
+  <p>Email: {{ student.email }}</p>
+  <p>Marks: {{ student.marks }}</p>
+  <p>Fee: {{ student.fee | currency: 'INR' }}</p>
+  <p>Joined: {{ student.joinedDate | date: 'dd-MM-yyyy' }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Close</button>
+</mat-dialog-actions>

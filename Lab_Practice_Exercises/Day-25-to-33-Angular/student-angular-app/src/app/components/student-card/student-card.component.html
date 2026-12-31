@@ -1,0 +1,7 @@
+<div class="card">
+  <h3>{{ student.name | uppercase }}</h3>
+  <p>{{ student.department }} | Marks: {{ student.marks }}</p>
+  <p>Fee: {{ student.fee | currency: 'INR' }} | Joined: {{ student.joinedDate | date: 'mediumDate' }}</p>
+  <button (click)="onView()">View</button>
+  <button (click)="onDelete()">Delete</button>
+</div>

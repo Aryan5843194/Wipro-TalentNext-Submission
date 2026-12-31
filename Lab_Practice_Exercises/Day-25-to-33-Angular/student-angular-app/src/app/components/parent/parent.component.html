@@ -1,0 +1,8 @@
+<div class="page">
+  <h2>Parent Component</h2>
+  <button (click)="changeMessage()">Change Message for Child</button>
+  <p>Message from Child: {{ childMessage }}</p>
+
+  <!-- Nested child component -->
+  <app-child [message]="parentMessage" (messageEvent)="receiveMessage($event)"></app-child>
+</div>

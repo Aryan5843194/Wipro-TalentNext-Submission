@@ -1,0 +1,20 @@
+<div class="page">
+  <!-- 1. Interpolation -->
+  <h1>{{ title }}</h1>
+  <p>Hello, {{ studentName }} ({{ rollNumber }})</p>
+
+  <!-- 2. Property binding: [disabled] -->
+  <button [disabled]="isButtonDisabled" (click)="onButtonClick()">Click Me</button>
+  <p>Button clicked {{ clickCount }} times</p>
+
+  <!-- 3. Event binding: (click) -->
+  <button (click)="toggleButton()">Enable / Disable Button</button>
+
+  <!-- 4. Two-way binding: [(ngModel)] -->
+  <h3>Two-way binding example</h3>
+  <label>Enter your name:</label>
+  <input type="text" [(ngModel)]="userName" placeholder="Type your name" />
+  <p>You typed: {{ userName }}</p>
+
+  <p><a routerLink="/students">Go to Students List</a></p>
+</div>

@@ -1,0 +1,35 @@
+<div class="page">
+  <h2>Add Student (Reactive Form)</h2>
+
+  <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+    <label>Name:</label>
+    <input type="text" formControlName="name" />
+    @if (name?.invalid && name?.touched) {
+      <p class="error">Name is required (minimum 3 letters).</p>
+    }
+
+    <label>Email:</label>
+    <input type="email" formControlName="email" />
+    @if (email?.invalid && email?.touched) {
+      <p class="error">Enter a valid email.</p>
+    }
+
+    <label>Department:</label>
+    <select formControlName="department">
+      @for (dept of departments; track dept) {
+        <option [value]="dept">{{ dept }}</option>
+      }
+    </select>
+
+    <label>Marks:</label>
+    <input type="number" formControlName="marks" />
+    @if (marks?.invalid && marks?.touched) {
+      <p class="error">Marks should be between 0 and 100.</p>
+    }
+
+    <label>Fee:</label>
+    <input type="number" formControlName="fee" />
+
+    <button type="submit" [disabled]="studentForm.invalid">Add Student</button>
+  </form>
+</div>
